@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/kurifumi/herdr-usage-bar-and-pane/compare/v0.4.0...v0.4.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* read Claude usage lines that show elapsed time ([#9](https://github.com/kurifumi/herdr-usage-bar-and-pane/issues/9)) ([41e713a](https://github.com/kurifumi/herdr-usage-bar-and-pane/commit/41e713a4d8c4577015d3a72b566d36a9e33ea292))
+
 ## [0.4.0](https://github.com/kurifumi/herdr-usage-bar-and-pane/compare/v0.3.0...v0.4.0) (2026-12-03)
 
 
