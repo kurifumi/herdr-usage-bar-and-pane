@@ -118,7 +118,8 @@ export function parseClaudeReset(text, now) {
   return d.toISOString();
 }
 
-const CLAUDE_LINE = /^Current (session|week \(([^)]+)\)):\s*(\d+(?:\.\d+)?)% used(?:\s*·\s*resets (.+?))?\s*(?:\([^)]*\))?\s*$/gm;
+// "· …" parts may sit between "% used" and "resets" (e.g. "· 3h 6m of 5h", "· day 1 of 7").
+const CLAUDE_LINE = /^Current (session|week \(([^)]+)\)):\s*(\d+(?:\.\d+)?)% used(?:\s*·[^·\n]*?)*?(?:\s*·\s*resets (.+?))?\s*(?:\([^)]*\))?\s*$/gm;
 
 /** Parses `claude -p /usage --output-format json` (usage lines live in the `result` text). */
 export function parseClaudeUsage(stdout, now = new Date()) {

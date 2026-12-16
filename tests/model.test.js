@@ -81,3 +81,14 @@ test("parseAgyUsage: groups がなければ null", () => {
   assert.equal(parseAgyUsage('{"command":{"data":{}}}'), null);
   assert.equal(parseAgyUsage(""), null);
 });
+
+test("parseClaudeUsage: 経過表示（3h 6m of 5h / day 1 of 7）が挟まる新しい形式も読む", () => {
+  const r = parseClaudeUsage(fixture("claude-usage-elapsed.json"), new Date("2026-12-16T14:45:00+09:00"));
+  const [s, w, f] = r.groups[0].buckets;
+  assert.equal(r.groups[0].buckets.length, 3);
+  assert.deepEqual([s.id, usedPct(s)], ["claude-session", 79]);
+  assert.equal(at(s.resetTime), at("2026-12-16T17:50:00+09:00"));
+  assert.deepEqual([w.id, usedPct(w)], ["claude-week", 18]);
+  assert.equal(at(w.resetTime), at("2026-12-22T23:00:00+09:00"));
+  assert.deepEqual([f.id, usedPct(f)], ["claude-week-fable", 0]);
+});
